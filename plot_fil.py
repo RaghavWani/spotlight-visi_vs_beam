@@ -5,6 +5,9 @@
 # --Frequency series plot (freq-power)
 # Source relevant env before running this script
 #        (/lustre_archive/apps/tdsoft/env.sh)
+# Usage:
+#       from plot_fil import plot_fil
+#       plot_fil(fil_data_file_path, raw_ts_dir_path, savefig=True, showfig=True)
 #
 #  Date: 09th Sept 2025; ~ Raghav Wani
 ##################################################################
@@ -37,9 +40,8 @@ def plot_fil(fil_data_file_path, raw_ts_path, savefig, showfig):
     t_start = tstart_from_visi(raw_ts_path)
     m, org_data = readfil(fil_data_file_path)
 
-    #org_sub_data = org_data  # shape: (n_freq, n_time)
-    #print(np.shape(org_sub_data))
-    org_sub_data = org_data[200:3800, :]  # shape: (n_freq, n_time)
+    org_sub_data = org_data  # shape: (n_freq, n_time)
+    #org_sub_data = org_data[200:3800, :]  # shape: (n_freq, n_time)
     org_time_series = org_sub_data.sum(axis=0)  # shape: (n_time,)
     org_freq_series = org_sub_data.sum(axis=1)  # shape: (n_freq,)
     
@@ -88,5 +90,5 @@ def plot_fil(fil_data_file_path, raw_ts_path, savefig, showfig):
     if showfig != False:
         plt.show()
 
-plot_fil("../11Sept2025/PC_beam_RFI_Mitigated.fil", "/lustre_scratch/spotlight/data/POLCAL_20250911_021107/RawVisi/DT_20250911_034548_302159", 1,0)
-
+#example usage:
+#plot_fil("/lustre_scratch/spotlight/data/POLCAL_20250911_021107/RawVisi/DT_20250911_034548_302159/PC_beam_RFI_Mitigated.fil", "/lustre_scratch/spotlight/data/POLCAL_20250911_021107/RawVisi/DT_20250911_034548_302159", 1,0)

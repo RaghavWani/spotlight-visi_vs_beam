@@ -16,7 +16,6 @@ from astropy.time import Time
 from priwo import *
 import os
 
-
 def load_visibility_header(filename):
     """Read visibility header and return metadata + number of records."""
     with open(filename, "rb") as f:

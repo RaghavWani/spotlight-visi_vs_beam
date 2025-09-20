@@ -6,7 +6,7 @@ for subdir in "$BASE_DIR"/*/; do
     output_file="$subdir/PC_beam_RFI_Mitigated.fil"
 
     if [ -f "$output_file" ]; then
-        echo "⚠️  Skipping $subdir (2RFI mitigated file already exists)"
+        echo "⚠️  Skipping $subdir  : RFI mitigated file already exists"
         continue
     fi
 
@@ -15,5 +15,5 @@ for subdir in "$BASE_DIR"/*/; do
 
 done
 
-echo "✅ All subdirectories processed."
+echo "✅ RFI MITIGATION: All subdirectories processed."
 

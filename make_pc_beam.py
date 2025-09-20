@@ -529,7 +529,7 @@ def main():
                        help='Output file path (default: pcbeam.dat)')
     
     # Antenna mask
-    parser.add_argument('--antmask', default=0x3fffffff,
+    parser.add_argument('--antmask', default=1073741823,
                        help='Antenna mask (default: 1073741823 = 30 antennas)')
     
     # Testing
@@ -538,7 +538,8 @@ def main():
     
     args = parser.parse_args()
     
-    antmask_int = int(args.antmask, 16) #Hexadecimal to int
+    #antmask_int = int(args.antmask, 16) #Hexadecimal to int
+    antmask_int = int(args.antmask)
     # Validate inputs
     if len(args.files) != 16:
         print(f"Warning: Expected 16 files, got {len(args.files)}")

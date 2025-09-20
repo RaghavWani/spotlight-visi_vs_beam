@@ -8,6 +8,10 @@ input_fil="/lustre_data/spotlight/data/TST3093_20250909_022047/FilData/J0332+543
 for subdir in "$BASE_DIR"/*/; do
     output_file="$subdir/22ant.dat"
 
+    if [ -f "$output_file" ]; then
+        echo "⚠️  Skipping $subdir  : PC_beam.fil already exists"
+        continue
+    fi
     echo "▶️  Processing $subdir ..."
     python dat_to_beam.py \
 	-d "$subdir"/22ant.dat \
